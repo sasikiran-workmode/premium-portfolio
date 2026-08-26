@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Sasi Kiran — AI / ML · Agentic Systems · Software Engineering</title>
+  <meta name="description" content="Portfolio of Sasi Kiran — a final-year AI and ML student at VIT Chennai, building intelligent software: context-aware systems, browser agents, and personalized AI." />
+  <meta name="author" content="Sasi Kiran" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sasi Kiran — AI / ML · Agentic Systems" />
+  <meta property="og:description" content="Building intelligent software — systems that reason, use tools, and act." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=85" />
+  <meta property="og:url" content="https://sasikiran.dev" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sasi Kiran — AI / ML · Agentic Systems" />
+  <meta name="twitter:description" content="Building intelligent software — systems that reason, use tools, and act." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=85" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://sasikiran.dev" />
+
+  <!-- Google Fonts: Playfair Display (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP via CDN (ScrollTrigger included) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-scroll-container>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- PRELOADER                                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true" role="presentation">
+    <div class="loader__curtain loader__curtain--top"></div>
+    <div class="loader__curtain loader__curtain--bottom"></div>
+    <div class="loader__content">
+      <div class="loader__line" aria-hidden="true"></div>
+      <span class="loader__progress" aria-hidden="true">00</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- CUSTOM CURSOR (desktop only)                                     -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <span class="cursor__label"></span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- NAVIGATION                                                       -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__mark" aria-label="Back to top">
+        <!-- Initials or short mark — populated by JS from profile.name -->
+        <span class="nav__initials" id="nav-initials"></span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#work"       class="nav__link" data-section="work">Work</a></li>
+        <li><a href="#journey"    class="nav__link" data-section="journey">Journey</a></li>
+        <li><a href="#agentic"    class="nav__link" data-section="agentic">Thinking</a></li>
+        <li><a href="#process"    class="nav__link" data-section="process">Process</a></li>
+        <li><a href="#skills"     class="nav__link" data-section="skills">Skills</a></li>
+        <li><a href="#education"  class="nav__link" data-section="education">Education</a></li>
+      </ul>
+
+      <a href="#contact" class="nav__cta-btn">Get in Touch</a>
+
+      <button class="nav__menu-btn" id="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+        <span class="nav__menu-bar"></span>
+        <span class="nav__menu-bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile overlay -->
+    <div class="nav__overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+      <ul class="nav__overlay-links" role="list">
+        <li><a href="#work"       class="nav__overlay-link">Work</a></li>
+        <li><a href="#journey"    class="nav__overlay-link">Journey</a></li>
+        <li><a href="#agentic"    class="nav__overlay-link">What I Built</a></li>
+        <li><a href="#process"    class="nav__overlay-link">Process</a></li>
+        <li><a href="#skills"     class="nav__overlay-link">Skills</a></li>
+        <li><a href="#education"  class="nav__overlay-link">Education</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- HERO                                                             -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Introduction">
+    <div class="hero__inner">
+
+      <!-- Hero media row — circle + resume -->
+      <div class="hero__media-row">
+        <!-- Hero media — circular video frame -->
+        <figure class="hero__media-wrap hero__media-wrap--circle" aria-hidden="true">
+          <div class="hero__media-frame hero__media-frame--circle">
+            <div class="hero__media-placeholder" id="hero-media-slot">
+              <div class="hero__media-atmosphere"></div>
+            </div>
+          </div>
+          <div class="hero__media-hairline" aria-hidden="true"></div>
+        </figure>
+
+        <!-- Resume button — beside the circle -->
+        <a
+          href="#"
+          class="hero__resume-btn"
+          id="hero-resume-btn"
+          aria-label="Download resume"
+          download
+        >
+          <span class="hero__resume-text">Resume</span>
+          <span class="hero__resume-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Name + tagline -->
+      <div class="hero__identity">
+        <h1 class="hero__name" id="hero-name" aria-label="Name">
+          <span class="hero__name-text" id="hero-name-text"></span>
+          <span class="hero__cursor" id="hero-cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero__tagline" id="hero-tagline">
+          AI / ML&nbsp;&nbsp;·&nbsp;&nbsp;Agentic Systems&nbsp;&nbsp;·&nbsp;&nbsp;Software Engineering
+        </p>
+        <!-- while(alive){learn();} -->
+        <div class="hero__code-mantra" aria-hidden="true">
+          <span class="code-line">while(alive) {</span>
+          <span class="code-line code-line--indent">learn();</span>
+          <span class="code-line">}</span>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span class="hero__scroll-label">scroll</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- INTRODUCTION / ABOUT                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="intro" aria-labelledby="intro-heading">
+    <div class="section__inner">
+
+      <div class="intro__layout">
+        <div class="intro__label">
+          <span class="section-label">About</span>
+        </div>
+
+        <div class="intro__content">
+          <h2 id="intro-heading" class="intro__heading reveal-text">
+            The Architect of Intelligent Systems.
+          </h2>
+          <!-- Bio paragraphs rendered by intro.js -->
+          <div class="intro__bio" id="intro-bio"></div>
+
+          <!-- Philosophy — quiet, not a banner -->
+          <blockquote class="intro__philosophy" id="intro-philosophy"></blockquote>
+
+          <!-- Status badge if set -->
+          <div class="intro__status" id="intro-status"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- JOURNEY                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="journey" aria-labelledby="journey-heading">
+    <div class="section__inner">
+
+      <div class="journey__header">
+        <span class="section-label">Journey</span>
+        <h2 id="journey-heading" class="section-heading reveal-text">
+          How I got here.
+        </h2>
+      </div>
+
+      <!-- Rendered by journey.js from journey.js content file -->
+      <div class="journey__timeline" id="journey-timeline" role="list">
+        <!-- Each stage is a list item with animated reveal -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SELECTED WORK — THREE FLAGSHIP PROJECTS                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="work" aria-labelledby="work-heading">
+    <div class="section__inner section__inner--full">
+
+      <div class="work__header">
+        <span class="section-label">Selected Work</span>
+        <h2 id="work-heading" class="section-heading reveal-text">
+          Selected projects I've built.
+        </h2>
+        <p class="work__subheading reveal-text">
+          A selection of work — from intelligent systems to autonomous agents.
+        </p>
+      </div>
+
+      <!-- Project showcase — horizontal scroll on desktop -->
+      <div class="work__showcase-wrapper">
+        <button class="work__arrow work__arrow--left" id="work-arrow-left" aria-label="Scroll left">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="work__showcase" id="work-showcase" role="list">
+          <!-- Rendered by projects.js component -->
+        </div>
+        <button class="work__arrow work__arrow--right" id="work-arrow-right" aria-label="Scroll right">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- PROJECT DEEP DIVES (expanded on click)                          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="project-drawer" id="project-drawer" aria-hidden="true" role="dialog" aria-label="Project details">
+    <div class="project-drawer__backdrop" id="project-drawer-backdrop"></div>
+    <div class="project-drawer__panel" id="project-drawer-panel">
+      <button class="project-drawer__close" id="project-drawer-close" aria-label="Close project details">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="project-drawer__content" id="project-drawer-content">
+        <!-- Populated dynamically by projects.js when a project is opened -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- WHAT I BUILT — TECHNICAL CAPABILITIES                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="agentic" aria-labelledby="agentic-heading">
+    <div class="section__inner">
+
+      <div class="agentic__header">
+        <span class="section-label">What I Built</span>
+        <h2 id="agentic-heading" class="section-heading reveal-text">
+          Systems I've worked with.
+        </h2>
+        <p class="agentic__subheading reveal-text">
+          Real projects. Real architecture. Real results.
+        </p>
+      </div>
+
+      <!-- Rendered by agentic.js -->
+      <div class="agentic__map" id="agentic-map" aria-label="Technical capabilities">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- HOW I BUILD — PROCESS                                           -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="process" aria-labelledby="process-heading">
+    <div class="section__inner">
+
+      <div class="process__layout">
+        <div class="process__label">
+          <span class="section-label">Process</span>
+        </div>
+
+        <div class="process__content">
+          <h2 id="process-heading" class="section-heading reveal-text">
+            How I build.
+          </h2>
+
+          <!-- Philosophy line -->
+          <p class="process__philosophy reveal-text" id="process-philosophy-line"></p>
+
+          <!-- Six-step process — rendered by howibuild.js -->
+          <div class="process__steps" id="process-steps" role="list">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SKILLS                                                           -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <div class="section__inner">
+
+      <div class="skills__header">
+        <span class="section-label">Capabilities</span>
+        <h2 id="skills-heading" class="section-heading reveal-text">
+          What I work with.
+        </h2>
+      </div>
+
+      <!-- Rendered by skills.js -->
+      <div class="skills__grid" id="skills-grid">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- EDUCATION + EXPERIENCE                                           -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="education" aria-labelledby="education-heading">
+    <div class="section__inner">
+
+      <div class="education__layout">
+
+        <!-- Education column -->
+        <div class="education__col">
+          <span class="section-label">Education</span>
+          <h2 id="education-heading" class="section-heading reveal-text">
+            Where I studied.
+          </h2>
+          <div id="education-list"></div>
+        </div>
+
+        <!-- Experience column -->
+        <div class="education__col">
+          <span class="section-label">Experience</span>
+          <h3 class="section-heading reveal-text">
+            What I've done.
+          </h3>
+          <div id="experience-list"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- CONTACT / CLOSING                                               -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section__inner">
+
+      <div class="contact__layout">
+
+        <!-- Closing statement -->
+        <div class="contact__statement">
+          <h2 id="contact-heading" class="contact__heading reveal-text">
+            Building, learning, and<br />shipping what comes next.
+          </h2>
+        </div>
+
+        <!-- Links -->
+        <div class="contact__links" id="contact-links">
+          <!-- Rendered by contact.js — only non-null links appear -->
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="contact__footer">
+        <span class="contact__footer-name" id="contact-footer-name"></span>
+        <span class="contact__footer-year">© 2026</span>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- MAIN SCRIPT (module entry point)                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <script type="module" src="src/main.js"></script>
+
+</body>
+</html>
